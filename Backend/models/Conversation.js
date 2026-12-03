@@ -22,4 +22,4 @@ const conversationSchema = new mongoose.Schema({
     lastMessageAt: Date
 }, { timestamps: true });
 
-export default new mongoose.Model('Conversation',conversationSchema);
+export default mongoose.model('Conversation', conversationSchema);

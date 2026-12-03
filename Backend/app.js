@@ -1,16 +1,16 @@
-import express from'express';
+import express from 'express';
 import cors from 'cors';
-const app=express();
+import authRoutes from './routes/auth.js';
+import conversationRoutes from './routes/conversations.js';
+import adminRoutes from './routes/admin.js';
+
+const app = express();
+
 app.use(express.json());
 app.use(cors());
 
-app.get('/api/hello',(req,res)=>{
-    res.json({status : "ok",message : "YOOOOOOOOOOO BACKEND"});
-});
-
-app.post('/api/helo',(req,res)=>{
-    const data=req.body;
-    res.status(201).json({received:data});
-});
+app.use('/api/auth', authRoutes);
+app.use('/api/conversations', conversationRoutes);
+app.use('/api/admin', adminRoutes);
 
 export default app;
