@@ -12,11 +12,11 @@ The following items cannot be returned:
 * Perishable goods or personal care products (if opened)
 
 ## How to Start a Return
-1. Visit our [Returns Portal](#) and enter your order number and email address.
-2. Select the items you wish to return and download your prepaid shipping label.
+1. Open the **Orders** panel in Customer Support (or ask the support assistant to check your return eligibility and start a return).
+2. Select the eligible items from your delivered order and submit your return request to receive a prepaid shipping label code (`LBL-RET-...`).
 3. Drop the package off at any authorized carrier location.
 
-*Note: A $6.00 return shipping fee will be deducted from your refund unless the item arrived damaged or defective.*
+*Note: A $6.00 return shipping fee will be deducted from your refund unless the item arrived damaged, defective, or was the wrong item.*
 
-## Refunds
-Once we receive and inspect your return, we will notify you via email. Approved refunds are processed back to your original payment method within **5–7 business days**.
+## Refunds & Disputes
+Once we receive and inspect your return, approved refunds are processed back to your original payment method within **5–7 business days**. You can track refund progress (`Requested → Approved → Processing → Completed`) or dispute an incorrect refund amount directly from the Orders panel or chat so a human specialist can review it.

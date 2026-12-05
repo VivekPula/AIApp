@@ -4,18 +4,23 @@ import {
   loadCustomerContext,
   retrieveKnowledge,
   decide,
+  executeSupportAction,
   generateReply,
   escalateToHuman,
 } from './nodes.js';
 
-export const routeDecision = (state) =>
-  state.decision?.action === 'escalate' ? 'escalateToHuman' : 'generateReply';
+export const routeDecision = (state) => {
+  if (state.decision?.action === 'escalate') return 'escalateToHuman';
+  if (state.decision?.action === 'execute_action') return 'executeSupportAction';
+  return 'generateReply';
+};
 
 export const buildAgentGraph = (overrides = {}) => {
   const nodes = {
     loadCustomerContext,
     retrieveKnowledge,
     decide,
+    executeSupportAction,
     generateReply,
     escalateToHuman,
     ...overrides,
@@ -25,6 +30,7 @@ export const buildAgentGraph = (overrides = {}) => {
     .addNode('loadCustomerContext', nodes.loadCustomerContext)
     .addNode('retrieveKnowledge', nodes.retrieveKnowledge)
     .addNode('decide', nodes.decide)
+    .addNode('executeSupportAction', nodes.executeSupportAction)
     .addNode('generateReply', nodes.generateReply)
     .addNode('escalateToHuman', nodes.escalateToHuman)
     .addEdge(START, 'loadCustomerContext')
@@ -32,8 +38,10 @@ export const buildAgentGraph = (overrides = {}) => {
     .addEdge('retrieveKnowledge', 'decide')
     .addConditionalEdges('decide', routeDecision, {
       generateReply: 'generateReply',
+      executeSupportAction: 'executeSupportAction',
       escalateToHuman: 'escalateToHuman',
     })
+    .addEdge('executeSupportAction', 'generateReply')
     .addEdge('generateReply', END)
     .addEdge('escalateToHuman', END)
     .compile();
@@ -53,6 +61,7 @@ export const runAgent = async ({ userId, conversationId, userMessage, history = 
     reply: result.reply,
     status: result.status,
     decision: result.decision,
+    actionResult: result.actionResult,
     escalationReason: result.escalationReason,
   };
 };

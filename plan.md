@@ -128,16 +128,60 @@
 
 ---
 
+## Extended Scope (Approved Phases A–F)
+
+### Phase A: Data Models & Expanded Seed Data
+1. Extend `Backend/models/Order.js` with `carrier`, `trackingNumber`, `estimatedDelivery`, `deliveredAt`, `cancelledAt`, `cancellationReason`, `trackingEvents[]`, and `items[].isReturnable`.
+2. Create `Backend/models/Payment.js`, `Backend/models/ReturnRequest.js`, `Backend/models/Refund.js`, and `Backend/models/Ticket.js`.
+3. Expand `Backend/scripts/seed.js` with simulated tracking events, delivered/cancellable orders, failed and duplicate payment records, an active return/refund, and a sample support ticket.
+
+**Stop point:** `node scripts/seed.js` populates all collections cleanly in MongoDB.
+
+### Phase B: Order Management (Tracking, Cancellation & Item Claims)
+1. Add `getOrderTracking`, `cancelOrder`, and `reportOrderIssue` in `Backend/agent/tools.js` (strictly JWT `userId`-scoped).
+2. Add `Backend/routes/orders.js` (`/api/orders`, `/api/orders/:orderNumber/cancel`, `/api/orders/:orderNumber/report-issue`).
+3. Add an Orders panel/drawer in the Frontend to view tracking timelines, cancel eligible orders, and report missing/incorrect items.
+
+**Stop point:** Customers can view live simulated tracking, cancel `placed`/`confirmed` orders, see `shipped` cancellations rejected, and file item claims.
+
+### Phase C: Payment Support (Status, Failed Charges, Duplicates & Refunds)
+1. Add `getPaymentStatus`, `investigateFailedPayment`, `reportDuplicatePayment`, `getRefundStatus`, and `initiateRefund` in `Backend/agent/tools.js`.
+2. Add `Backend/routes/payments.js` and `Backend/routes/refunds.js`.
+3. Surface payment status, failure details, and refund progress in the Orders panel.
+
+**Stop point:** Customers can check payment status, inspect failed payment reasons, flag duplicate charges, and initiate eligible refunds.
+
+### Phase D: Returns & Refunds Workflow
+1. Add `checkReturnEligibility`, `submitReturnRequest`, and `escalateDisputedRefund` in `Backend/agent/tools.js`.
+2. Add `Backend/routes/returns.js` and `POST /api/refunds/:refundNumber/dispute`.
+3. Update `Backend/knowledge/return_and_refund_policy.md` and `cancellation_policy.md`, re-run `npm run ingest`, and build Return Request + Refund Progress UI.
+
+**Stop point:** Customers can check 30-day eligibility, submit a return for a prepaid label code, track refund progress, and dispute a refund.
+
+### Phase E: Complaint & Ticket Management + Support Staff Workbench
+1. Add `createTicket`, `getMyTickets`, `getTicketDetails`, and `addTicketNote` in `Backend/agent/tools.js`.
+2. Add `Backend/routes/tickets.js` and `Backend/routes/support.js` (`requireRole('support', 'admin')`).
+3. Build Customer Tickets view and `/support` staff workbench (route `support` logins to `/support` in `LoginPage.jsx`).
+
+**Stop point:** Customers can file complaints (`TKT-XXXX`) and add notes; `support` staff can claim tickets/escalations and reply into customer threads.
+
+### Phase F: LangGraph Action Node, Confirmation Guardrails & Checks
+1. Update `Backend/agent/state.js`, `nodes.js`, and `graph.js` with `executeSupportAction` and explicit user-confirmation guardrails for mutating actions (`cancel_order`, `submit_return`, `initiate_refund`).
+2. Add ownership, confirmation-guardrail, and prompt-injection tests; run `oxlint` and `vite build`; finalize `README.md`.
+
+**Stop point:** All ownership, routing, guardrail, and UI checks pass.
+
+---
+
 ## Out of scope (add to TODO.md, do not build)
 
 - Deployment, Docker, CI/CD
-- Refunds, cancellations, or any action that changes data
-- Password reset, signup, email verification
+- External payment gateway (Stripe) or external carrier API integration (simulated in MongoDB)
+- Password reset, email verification
 - Rate limiting, detailed audit logs, monitoring
-- Multilingual support, voice, file uploads
-- Ticket queue or agent-side chat UI for support staff
+- Multilingual support, voice, file/image uploads
 - Streaming responses
-- Analytics beyond the two admin counts
+- Analytics beyond admin counts & support queue
 - Production-grade secret management or HTTPS setup
 
 ---

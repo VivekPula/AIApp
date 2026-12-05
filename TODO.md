@@ -40,18 +40,28 @@ Checklist based on `plan.md`. Work phase by phase and stop at each phase's stop 
 - [x] Create `Frontend/src/pages/AdminPage.jsx` ("Resolved by AI" and "Escalated to human" cards)
 
 ## Phase 6: Basic Checks & Docs
-- [ ] Add tests for tool ownership and graph escalation routing
-- [ ] Verify 3 prompt-injection cases and 401 on missing/invalid JWT
-- [ ] Write `README.md` with setup, ingest, seed, and run instructions
+- [x] Add tests for tool ownership and graph escalation routing
+- [x] Verify 3 prompt-injection cases and 401 on missing/invalid JWT
+- [x] Write `README.md` with setup, ingest, seed, and run instructions
+
+## User-Requested Additions
+- [x] Add customer signup (`POST /api/auth/signup`, `GET /api/auth/me`, `/signup` page)
+- [x] Redesign Frontend UI (Customer Support editorial theme, thread sidebar, starter prompts, accessible validation)
+
+## Extended Phases (A–F)
+- [x] Phase A: Extend `Order.js`, create `Payment.js`, `ReturnRequest.js`, `Refund.js`, `Ticket.js`, and expand `seed.js`
+- [x] Phase B: Order tracking, order cancellation, missing/wrong item claims, and Orders UI
+- [x] Phase C: Payment status, failed payment investigation, duplicate charge reporting, and refund initiation
+- [x] Phase D: Return eligibility checks, return submission + prepaid labels, refund progress, and disputed refund escalation
+- [x] Phase E: Complaint/ticket creation, ticket status/notes, and `/support` staff workbench
+- [x] Phase F: LangGraph `executeSupportAction` node with confirmation guardrails, security tests, and `README.md`
 
 ## Out of Scope (Do Not Build for MVP)
 - Deployment, Docker, CI/CD
-- Refunds, cancellations, or any write-action tools
-- Password reset, signup, email verification
+- External payment gateway (Stripe) or live carrier API integrations (MongoDB simulation used)
+- Password reset, email verification
 - Rate limiting, audit logs, monitoring
 - Multilingual support, voice, file uploads
-- Support staff ticket queue / agent-side chat UI
 - Streaming responses
-- Analytics beyond the two admin counts
 - Production secret management or HTTPS setup
 

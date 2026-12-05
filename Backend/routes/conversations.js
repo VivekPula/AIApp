@@ -113,8 +113,10 @@ router.post('/:id/messages', async (req, res) => {
     if (agentResult.status) {
       conversation.status = agentResult.status;
     }
-    if (agentResult.status === 'escalated' && agentResult.escalationReason) {
-      conversation.summary = agentResult.escalationReason;
+    const escalatedSummary =
+      agentResult.escalationReason || agentResult.actionResult?.ticket?.subject;
+    if (agentResult.status === 'escalated' && escalatedSummary) {
+      conversation.summary = escalatedSummary;
     }
     conversation.lastMessageAt = new Date();
     await conversation.save();

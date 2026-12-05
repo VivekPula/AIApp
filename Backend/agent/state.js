@@ -1,45 +1,66 @@
 import { Annotation } from '@langchain/langgraph';
 
+const replaceReducer = (_, next) => next;
+
 export const AgentState = Annotation.Root({
   userId: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => '',
   }),
   conversationId: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => '',
   }),
   userMessage: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => '',
   }),
   history: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => [],
   }),
   customerOrders: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
+    default: () => [],
+  }),
+  customerPayments: Annotation({
+    reducer: replaceReducer,
+    default: () => [],
+  }),
+  customerReturns: Annotation({
+    reducer: replaceReducer,
+    default: () => [],
+  }),
+  customerRefunds: Annotation({
+    reducer: replaceReducer,
+    default: () => [],
+  }),
+  customerTickets: Annotation({
+    reducer: replaceReducer,
     default: () => [],
   }),
   retrievedDocs: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => [],
   }),
   decision: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
+    default: () => null,
+  }),
+  actionResult: Annotation({
+    reducer: replaceReducer,
     default: () => null,
   }),
   escalationReason: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => '',
   }),
   reply: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => '',
   }),
   status: Annotation({
-    reducer: (_, next) => next,
+    reducer: replaceReducer,
     default: () => 'active',
   }),
 });
-

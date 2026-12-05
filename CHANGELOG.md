@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-06
+- **Phase F & Phase 6 (LangGraph Action Node, Guardrails, Tests & README) completed:**
+  - Added `getMyPayments` in `Backend/agent/tools.js` and expanded `Backend/agent/state.js`, `nodes.js`, and `graph.js` with `executeSupportAction` and explicit 2-step user confirmation guardrails (`hasExplicitConfirmation`) for `cancel_order`, `submit_return`, and `initiate_refund`.
+  - Updated `Backend/routes/conversations.js` to preserve escalated ticket summaries on `Conversation`.
+  - Added `Backend/tests/agent.test.js` (`"test": "node tests/agent.test.js"` in `Backend/package.json`) and verified all 9 test groups (tool ownership, graph routing, confirmation guardrails, `401` across all protected routes, live escalation, and 3 prompt-injection tests).
+  - Created `README.md` with setup, `.env`, `npm run ingest`, `node scripts/seed.js`, run, and test instructions.
+- **Phase E (Complaint & Ticket Management + Support Staff Workbench) completed:**
+  - Added `formatTicket`, `getMyTickets`, `getTicketDetails`, `createTicket`, and `addTicketNote` in `Backend/agent/tools.js`.
+  - Created `Backend/routes/tickets.js` (`/api/tickets`) and `Backend/routes/support.js` (`/api/support` protected by `requireRole('support', 'admin')`) and mounted them in `Backend/app.js`.
+  - Created `Frontend/src/components/TicketsDrawer.jsx` (wired into `ChatPage.jsx`) and `Frontend/src/pages/SupportPage.jsx` (`/support` route in `App.jsx`).
+  - Updated `LoginPage.jsx` to route `support` users to `/support` (and added `support@test.com` demo quick-fill) and added `"Support Queue"` link in `AdminPage.jsx`.
+  - Verified `oxlint` (0 warnings, 0 errors), `vite build`, and live `/api/tickets` + `/api/support` RBAC, ownership, ticket, chat reply, and return approval checks.
+- **Phase D (Returns & Refunds Workflow) completed:**
+  - Added `formatReturnRequest`, `getMyReturns`, `checkReturnEligibility`, `submitReturnRequest`, and `escalateDisputedRefund` in `Backend/agent/tools.js`.
+  - Created `Backend/routes/returns.js` (`/api/returns`, `/api/returns/:orderNumber/eligibility`), added `POST /api/refunds/:refundNumber/dispute` to `Backend/routes/refunds.js`, and mounted `/api/returns` in `Backend/app.js`.
+  - Updated `Backend/knowledge/return_and_refund_policy.md` and `Backend/knowledge/cancellation_policy.md`, re-ran `npm run ingest` (17 chunks), and verified `retriever.test.js` (10/10).
+  - Updated `Frontend/src/components/OrdersDrawer.jsx` with return eligibility check, item selection return form, prepaid label display, 4-step Refund Progress tracker, and refund dispute form.
+  - Verified `oxlint` (0 warnings, 0 errors), `vite build`, and live `/api/returns` + `/api/refunds/:refundNumber/dispute` tests.
+
+## 2026-12-05
+- **Phase C (Payment Support) completed:**
+  - Added `formatPayment`, `formatRefund`, `getPaymentStatus`, `investigateFailedPayment`, `reportDuplicatePayment`, `getRefundStatus`, and `initiateRefund` in `Backend/agent/tools.js`.
+  - Created `Backend/routes/payments.js` (`/api/payments/:orderNumber`, `GET /investigate`, `POST /report-duplicate`) and `Backend/routes/refunds.js` (`GET /api/refunds`, `GET /api/refunds/:identifier`, `POST /api/refunds`) and mounted them in `Backend/app.js`.
+  - Updated `Frontend/src/components/OrdersDrawer.jsx` with payment status badges, failed-payment investigation, duplicate-charge reporting, refund status cards, and eligible refund initiation.
+  - Verified `oxlint` (0 warnings, 0 errors), `vite build`, and all `/api/payments` and `/api/refunds` ownership, failure investigation, duplicate flagging, and refund eligibility checks.
+- **Phase B (Order Management) completed:**
+  - Extended `Backend/agent/tools.js` (`formatOrder`, `getOrderTracking`, `cancelOrder`, `reportOrderIssue`) scoped by server `userId`.
+  - Created `Backend/routes/orders.js` (`GET /api/orders`, `GET /api/orders/:orderNumber`, `GET /api/orders/:orderNumber/tracking`, `POST /api/orders/:orderNumber/cancel`, `POST /api/orders/:orderNumber/report-issue`) and mounted `/api/orders` in `Backend/app.js`.
+  - Created `Frontend/src/components/OrdersDrawer.jsx` and wired the **Orders** drawer into `Frontend/src/pages/ChatPage.jsx`.
+  - Verified `oxlint` (0 warnings, 0 errors), `vite build`, and all `/api/orders` ownership, tracking, cancellation, and item-issue endpoints.
+- **Phase A (Data Models & Expanded Seed Data) completed:**
+  - Extended `Backend/models/Order.js` with `carrier`, `trackingNumber`, `estimatedDelivery`, `deliveredAt`, `cancelledAt`, `cancellationReason`, `trackingEvents[]`, and `items[].isReturnable`.
+  - Created `Backend/models/Payment.js`, `Backend/models/ReturnRequest.js`, `Backend/models/Refund.js`, and `Backend/models/Ticket.js`.
+  - Expanded `Backend/scripts/seed.js` with 6 orders, 7 payments (including failed & duplicate charges), 1 return (`RET-1001`), 1 refund (`REF-1001`), and 1 ticket (`TKT-1001`), and verified seeding against MongoDB.
+  - Updated `plan.md`, `DECISIONS.md`, and `TODO.md` to add Phases A–F with MongoDB simulation and explicit AI mutation confirmation.
+- **Signup & UI Redesign (user-requested):**
+  - Added `POST /api/auth/signup` (server-enforced `customer` role, `409` duplicate email guard, `bcryptjs` hashing) and `GET /api/auth/me` to `Backend/routes/auth.js`.
+  - Configured warm stone-and-pine design tokens, `Fraunces` / `Plus Jakarta Sans` / `JetBrains Mono` typography, and `:user-invalid`/`:user-valid` form styling in `Frontend/index.html` and `Frontend/src/index.css`.
+  - Added `Frontend/src/components/BrandMark.jsx`, `Frontend/src/components/AuthShell.jsx`, `Frontend/src/components/PasswordField.jsx`, and `Frontend/src/pages/SignupPage.jsx` (`/signup` route in `Frontend/src/App.jsx`).
+  - Upgraded `Frontend/src/pages/LoginPage.jsx` (accessible validation, password visibility toggle, seeded demo quick-fill), `Frontend/src/pages/ChatPage.jsx` (two-pane thread history sidebar, starter prompts, policy/order badge formatting, IME-safe auto-sizing composer), and `Frontend/src/pages/AdminPage.jsx` (operations header, live refresh, outcome distribution bar, `403` guard).
+
 ## 2026-12-03
 - **Phase 5 (Admin Counts) completed:**
   - Added `Backend/routes/admin.js` (`GET /api/admin/stats` protected by `auth` + `requireRole('admin')`) and mounted `/api/admin` in `Backend/app.js`.
